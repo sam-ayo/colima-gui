@@ -1073,7 +1073,9 @@ mod platform {
                 image.setAccessibilityDescription(Some(&NSString::from_str(APP_NAME)));
             }
             button.setImage(image.as_deref());
-            button.setToolTip(Some(&NSString::from_str(APP_NAME)));
+            // The button has no tooltip. A "Colima GUI" tooltip of this
+            // button stayed on the desktop, far from the menu bar, with no
+            // window of the app open. VoiceOver reads the image description.
         }
         let menu = NSMenu::new(mtm);
         menu.setAutoenablesItems(false);
